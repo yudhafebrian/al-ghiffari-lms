@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Al - Ghiffari LMS – Portal Orangtua</title>
+<meta name="claude:search" content="Prototype portal orangtua untuk Sekolah Alam Al-Ghiffari Cirebon. Orangtua login, melihat kegiatan belajar anak hari ini, galeri foto dokumentasi kegiatan, mendapat jadwal pengulangan berjarak (spaced repetition) dan tips berbasis bukti agar materi masuk ingatan jangka panjang. Tampilan hijau alam, ramah ponsel, mirip aplikasi parenting dan LMS sekolah.">
+<meta name="theme-color" content="#1F6B4A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{--bg:#F4F8F1;--card:#fff;--ink:#17301F;--mute:#5B7062;--line:#DDE8D8;--g:#1F6B4A;--g2:#2E8B5E;--leaf:#BFE3A0;--sun:#FFC24B;--sky:#D9EEF7;--sunbg:#FFF3D1;--hero:#1F6B4A;--herotx:#fff;--nav:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin:0;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 110px}
+.hero{background:var(--hero);color:var(--herotx);margin:0 -16px;padding:18px 20px 28px;position:relative;overflow:hidden;border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font:600 15px Fredoka,sans-serif;display:flex;align-items:center;gap:8px}
+.brand-logo{width:26px;height:26px;border-radius:50%;background:#fff;object-fit:contain;flex:0 0 auto}
+.kids{display:flex;gap:6px;background:rgba(255,255,255,.16);padding:4px;border-radius:99px}
+.kids button{padding:6px 14px;border-radius:99px;font-weight:700;font-size:14px;color:#fff}
+.kids button[aria-pressed=true]{background:#fff;color:#1F6B4A}
+.hero h1{font-size:28px;margin:22px 0 6px;max-width:15em}
+.hero p{margin:0 0 16px;opacity:.92;max-width:26em}
+.sun{position:absolute;right:30px;top:20px;width:40px;height:40px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 12px rgba(255,194,75,.25);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 20px rgba(255,194,75,.12)}}
+.hills{display:block;width:100%;height:46px;margin-top:6px}
+.sec{margin:24px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sec h2{font-size:21px}.sec span{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.act{display:flex;gap:14px;width:100%;text-align:left;align-items:center;transition:transform .15s}
+.act:active{transform:scale(.98)}
+.ico{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--leaf)}
+.act h3{font-size:18px}.act small{color:var(--mute);font-size:13.5px;display:block}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--sky);color:var(--g);margin-bottom:4px}
+.chev{margin-left:auto;color:var(--g);font-size:22px}
+.next{background:var(--sunbg);border-color:transparent;display:flex;gap:12px;align-items:center}
+.btn{background:var(--g);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;width:100%;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.alt{background:var(--leaf);color:var(--g)}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;background:conic-gradient(var(--g) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none;transition:.4s}
+.ring b{background:var(--card);width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-size:15px}
+.dots{display:flex;gap:5px;margin:8px 0}.dots i{width:22px;height:7px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--g2)}
+.q{background:var(--bg);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:600}
+.cap{color:var(--mute);font-size:14px}
+.pill{display:inline-flex;gap:6px;align-items:center;background:var(--sunbg);padding:4px 12px;border-radius:99px;font-weight:800;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav div{display:flex;max-width:640px;width:100%}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 0;border-radius:14px;font-size:12.5px;font-weight:700;color:var(--mute)}
+nav button span{font-size:22px;line-height:1.2}
+nav button[aria-selected=true]{color:var(--g);background:var(--leaf)}
+nav i{position:absolute;margin:-2px 0 0 22px;background:#E5484D;color:#fff;font:800 11px Nunito;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;font-style:normal}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+summary{padding:14px 16px;font-weight:800;cursor:pointer;display:flex;gap:12px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;color:var(--g);font-size:22px}
+details[open] summary::after{content:"–"}
+details .in{padding:0 16px 16px}
+.src{font-size:12.5px;color:var(--mute);margin-top:8px}
+.day{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}.day:last-child{border:0}
+.day b{width:44px;font-family:Fredoka}
+.day.now b{color:var(--g)}
+.sheet{position:fixed;inset:0;background:rgba(10,20,14,.55);z-index:10;display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:640px;max-height:88%;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.x{float:right;font-size:22px;width:40px;height:40px;border-radius:50%;background:var(--card)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 18px;border-radius:99px;font-weight:800;z-index:20;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.av{width:40px;height:40px;border-radius:50%;background:#fff;color:#1F6B4A;font:600 18px Fredoka,sans-serif}
+.av.big{width:64px;height:64px;font-size:28px;background:var(--leaf);color:var(--g);display:grid;place-items:center;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:1/1.05;text-align:left;display:flex;flex-direction:column;justify-content:space-between;padding:0;transition:transform .15s}
+.ph:active{transform:scale(.97)}.ph.big{grid-column:span 2;aspect-ratio:16/10}
+.ph .em{flex:1;display:grid;place-items:center;font-size:54px}.ph.big .em{font-size:76px}
+.ph .pc{background:var(--card);padding:10px 12px;border-top:1px solid var(--line)}
+.ph .pc b{font-size:14px;line-height:1.3;display:block}.ph .pc small{color:var(--mute);font-size:12.5px}
+.ph img,.big-ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.heart{position:absolute;top:8px;right:8px;background:#fff;border-radius:99px;padding:2px 8px;font-size:14px}
+.big-ph{position:relative;aspect-ratio:4/3;border-radius:20px;display:grid;place-items:center;font-size:96px;margin:12px 0;overflow:hidden}
+.note{background:var(--sky);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.sw{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:.2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw[aria-checked=true]{background:var(--g2)}.sw[aria-checked=true]::after{left:25px}
+#login{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;background:var(--hero)}
+.lg{background:var(--card);border-radius:26px;padding:28px 22px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.lg input{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);margin-bottom:8px;text-align:left}
+.lg label{text-align:left}.lg .btn{margin-top:8px}
+html{overscroll-behavior-y:none}button{-webkit-tap-highlight-color:transparent}
+.burger{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;font-size:22px;margin-right:2px}
+.dr{position:fixed;inset:0;z-index:15;visibility:hidden;transition:visibility 0s .28s}.dr.open{visibility:visible;transition-delay:0s}
+.scrim{position:absolute;inset:0;background:rgba(10,20,14,.5);opacity:0;transition:opacity .28s}.dr.open .scrim{opacity:1}
+.side{position:absolute;left:0;top:0;bottom:0;width:82%;max-width:320px;background:var(--bg);transform:translateX(-100%);transition:transform .28s ease-out;display:flex;flex-direction:column;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.dr.open .side{transform:none}
+.sh{background:var(--hero);color:#fff;padding:calc(22px + env(safe-area-inset-top,0px)) 18px 20px;border-radius:0 0 24px 0}
+.sh .av.big{background:#fff;margin-bottom:10px}.sh small{opacity:.85}
+.lk{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px 18px;font-weight:700}
+.lk span{font-size:22px;width:28px;text-align:center}.lk:active{background:var(--leaf)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+ <header class="hero">
+  <div class="top">
+   <div class="brand"><button class="burger" onclick="openDrawer()" aria-label="Buka menu">☰</button><img class="brand-logo" src="Logo-New-Al-Ghiffari.png" alt="Logo Al-Ghiffari"> Al - Ghiffari LMS</div>
+   
+  </div>
+  <div class="sun" aria-hidden="true"></div>
+  <h1 id="hi"></h1>
+  <p id="sub"></p>
+ </header>
+ <main id="main"></main>
+</div>
+<nav aria-label="Menu utama"><div id="nav" role="tablist"></div></nav>
+<div class="dr" id="dr"><div class="scrim" onclick="closeDrawer()"></div><aside class="side" id="side" aria-label="Menu"></aside></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
+<div id="login"><div class="lg"><div style="font-size:44px">🌿</div><h1>Al - Ghiffari LMS</h1><p class="cap">Portal orangtua Sekolah Alam Al-Ghiffari Cirebon</p>
+<label class="cap" for="em">Email</label><input id="em" value="astha.ghiffari@contoh.id" autocomplete="off"><label class="cap" for="pw">Kata sandi</label><input id="pw" type="password" value="contohsandi"><button class="btn" onclick="login()">Masuk</button></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const INT=[1,3,7,14,30], TREE=["🌰","🌱","🌿","🪴","🌳"];
+const kids={
+ kenzie:{n:"Astha",cls:"TK B · Kelompok Elang",ibu:"Bunda Astha",tema:"Air dan Kehidupan",
+  acts:[
+   {id:"a1",i:"🌱",t:"Menanam kangkung di kebun",tag:"Outdoor Learning",time:"08.30",
+    did:"Astha menggali tanah, menabur benih kangkung, lalu menyiram dengan gembor kecil. Ia belajar bahwa tanaman butuh air, cahaya, dan kesabaran.",
+    words:["benih","akar","menyiram","tumbuh"],
+    ask:["Tadi kamu menanam apa, dan apa yang tanaman butuhkan supaya tumbuh?","Kalau lupa disiram, kira-kira kangkungnya bagaimana?"],
+    how:"Ajak Astha menyiram kangkung di rumah (atau biji kacang di kapas basah) dan foto tiap 2 hari. Pengalaman yang dialami langsung lebih mudah diingat."},
+   {id:"a2",i:"💧",t:"Eksperimen: terapung atau tenggelam?",tag:"Sains dan Eksplorasi",time:"10.00",
+    did:"Di saung belajar, Astha menebak lalu mencoba daun, batu, dan sendok di baskom air. Ia mencatat tebakannya dengan gambar.",
+    words:["terapung","tenggelam","tebakan","percobaan"],
+    ask:["Benda apa yang terapung? Kenapa menurutmu begitu?","Coba tebak dulu: tutup botol terapung atau tenggelam?"],
+    how:"Sambil mandi, minta Astha menebak dulu sebelum benda dimasukkan ke air. Menebak lalu mengecek membuat otak aktif mencari jawaban."},
+   {id:"a3",i:"🤲",t:"Akhlak: berbagi dan sabar antre",tag:"Karakter dan Akhlak",time:"11.15",
+    did:"Saat giliran memakai gembor, Astha sabar menunggu dan mengucap “silakan” pada temannya.",
+    words:["sabar","silakan","giliran","terima kasih"],
+    ask:["Siapa yang kamu persilakan duluan tadi? Rasanya bagaimana?"],
+    how:"Pujilah prosesnya: “Bunda lihat kamu sabar menunggu.” Pujian pada usaha membangun kebiasaan, bukan sekadar hasil."}],
+  rev:[
+   {id:"r1",i:"🌱",t:"Kebutuhan tanaman",step:0,due:0,q:"Tanpa memberi jawaban, tanya: “Tanaman butuh apa supaya tumbuh?”",how:"Biarkan Astha menjawab sendiri dulu, bahkan jika salah. Baru dilengkapi bersama."},
+   {id:"r2",i:"💧",t:"Terapung dan tenggelam",step:0,due:0,q:"Letakkan 3 benda dan minta Astha menebak satu per satu.",how:"Tebakan sebelum mencoba memperkuat ingatan dibanding hanya mendengar penjelasan."},
+   {id:"r3",i:"🐟",t:"Hewan yang hidup di air",step:1,due:0,q:"Minta Astha menyebut 3 hewan air dan menirukan geraknya.",how:"Gerak tubuh menambah jalur ingatan. Cukup 2 menit sebelum tidur."},
+   {id:"r4",i:"🌧️",t:"Perjalanan hujan",step:2,due:4,q:"Minta Astha bercerita: dari mana hujan datang?",how:"Bercerita ulang dengan kata-katanya sendiri adalah latihan mengingat yang kuat."}],
+  week:[["Sen","🌊","Mengenal air di sekitar kita"],["Sel","🐟","Hewan air dan sungai Cirebon"],["Rab","🌱","Menanam kangkung"],["Kam","💧","Eksperimen terapung dan tenggelam"],["Jum","🎨","Karya dari bahan alam"]],today:3,streak:5,
+  karakter:["Sabar","Mandiri","Peduli lingkungan"]}
+};
+const tips=[
+ ["🔁","Ulangi dengan jeda, bukan sekaligus","Mengulang setelah 1 hari, 3 hari, 7 hari, lalu 14 dan 30 hari membuat ingatan lebih awet dibanding mengulang berkali-kali dalam satu sore. Setiap jeda membuat otak perlu berusaha mengingat lagi, dan itu yang menguatkan.","Spacing effect, Cepeda dkk., 2006"],
+ ["❓","Tanya dulu, jangan langsung jelaskan","Berikan anak kesempatan menggali ingatannya sendiri: “Tadi belajar apa?” Menjawab, walau belum tepat, lebih menguatkan ingatan daripada membaca atau mendengar ulang.","Retrieval practice, Roediger dan Karpicke, 2006"],
+ ["🗣️","Ajak bercerita dengan pertanyaan “mengapa”","Pertanyaan terbuka seperti “mengapa kangkungnya layu?” mengajak anak menghubungkan hal baru dengan yang sudah ia tahu. Hubungan itulah yang membuat ingatan bertahan.","Dialogic reading dan elaborasi"],
+ ["🌙","Tidur cukup membantu ingatan menetap","Saat tidur, otak menata ulang pengalaman hari itu. Pengulangan ringan 2 menit sebelum tidur, lalu tidur cukup, adalah kombinasi yang baik.","Konsolidasi memori, Diekelmann dan Born, 2010"],
+ ["🤸","Libatkan gerak dan panca indera","Menyentuh, menirukan gerak, dan bernyanyi menambah jalur ke ingatan. Ini selaras dengan belajar langsung di alam yang dijalani anak di sekolah.","Pembelajaran multisensori"],
+ ["🌟","Puji usaha, bukan hanya hasil","“Bunda lihat kamu terus mencoba” menumbuhkan keberanian dan ketekunan, dua hal yang membuat anak mau mengulang tanpa takut salah.","Growth mindset, Dweck"]
+];
+let K="kenzie",TAB="today",doneToday={},LOGIN=true;
+const P=[
+{e:"🌱🧒",bg:"#CFE8B8",cap:"Astha menabur benih kangkung dengan hati-hati",t:"Hari ini · 08.35",a:"Menanam kangkung",q:"Ceritakan ke Bunda, benihnya kamu taruh di mana?"},
+{e:"💦🪣",bg:"#CDE7F2",cap:"Menyiram dengan gembor kecil, tanahnya langsung basah",t:"Hari ini · 09.10",a:"Menanam kangkung",q:"Kenapa tanaman perlu disiram?"},
+{e:"🍂💧",bg:"#E8F0C8",cap:"Tebak dulu: daun ini terapung atau tenggelam?",t:"Hari ini · 10.05",a:"Eksperimen air",q:"Tebakanmu tadi apa? Ternyata benar atau tidak?"},
+{e:"🥄🪨",bg:"#FFE7B3",cap:"Batu tenggelam, daun terapung. Astha mencatatnya dengan gambar",t:"Hari ini · 10.30",a:"Eksperimen air",q:"Benda apa lagi yang menurutmu akan tenggelam?"},
+{e:"🤝😊",bg:"#E3DDF5",cap:"Sabar menunggu giliran dan berkata “silakan” pada teman",t:"Hari ini · 11.20",a:"Akhlak",q:"Siapa yang kamu persilakan duluan tadi?"},
+{e:"🐟🌊",bg:"#CDE7F2",cap:"Mengamati ikan di kolam sekolah",t:"Kemarin · 09.20",a:"Hewan air",q:"Ikan bergerak seperti apa? Coba tirukan!"},
+{e:"🌳🧺",bg:"#CFE8B8",cap:"Menjelajah taman sambil mengumpulkan daun",t:"Senin · 08.50",a:"Eksplorasi alam",q:"Daun apa yang paling kamu suka?"}];
+const ph=(p,i)=>`<button class="ph ${i===0?"big":""}" style="background:${p.bg}" onclick="openPhoto(${i})">${p.src?`<img src="${p.src}" alt="${p.cap}">`:`<div class="em">${p.e}</div>`}${p.fav?'<span class="heart">❤️</span>':""}<div class="pc"><b>${p.cap}</b><small>${p.t}</small></div></button>`;
+function galleryV(){const td=P.map((p,i)=>[p,i]).filter(x=>x[0].t.startsWith("Hari")),ol=P.map((p,i)=>[p,i]).filter(x=>!x[0].t.startsWith("Hari"));
+ return `<div class="sec"><h2>Momen ${kid().n}</h2><span>${P.length} foto</span></div><div class="note">📸 Foto di sini masih ilustrasi contoh. Foto asli dari ustadzah akan tampil di tempat yang sama.</div>
+ <div class="grid">${td.map(x=>ph(x[0],x[1])).join("")}</div><div class="sec"><h2>Hari sebelumnya</h2></div><div class="grid">${ol.map(x=>ph(x[0],x[1])).join("")}</div>`}
+function openPhoto(i){const p=P[i];
+ $("#panel").innerHTML=`<button class="x" onclick="closeS()" aria-label="Tutup">✕</button><span class="tag">${p.a} · ${p.t}</span><div class="big-ph" style="background:${p.bg}">${p.src?`<img src="${p.src}" alt="${p.cap}">`:p.e}</div><h2 style="font-size:20px">${p.cap}</h2><p class="cap">Dicatat oleh Ustadzah Nisa</p>
+ <div class="q">🗣️ ${p.q}</div><div class="row" style="gap:10px"><button class="btn alt" onclick="fav(${i})">${p.fav?"❤️ Tersimpan":"🤍 Simpan kenangan"}</button><button class="btn alt" onclick="toast('Tautan foto disalin (contoh)')">Bagikan</button></div>`;
+ $("#sheet").classList.add("open")}
+function fav(i){P[i].fav=!P[i].fav;toast(P[i].fav?"Disimpan ke kenangan ❤️":"Dihapus dari kenangan");openPhoto(i);render()}
+function profileV(){const k=kid();return `<div class="sec"><h2>Profil saya</h2></div>
+ <div class="card" style="display:flex;gap:14px;align-items:center"><div class="av big">A</div><div><h3>Bunda Astha</h3><div class="cap">astha.ghiffari@contoh.id<br>Orangtua ${k.n}</div></div></div>
+ <div class="sec"><h2>Anak saya</h2></div><div class="card" style="display:flex;gap:12px;align-items:center"><div class="ico">🧒</div><div><h3 style="font-size:18px">${k.n}</h3><div class="cap">${k.cls}<br>Wali kelas: Ustadzah Nisa</div></div></div>
+ <div class="sec"><h2>Pengingat</h2></div>
+ <div class="card row"><div><b>Pengingat ulang malam</b><div class="cap">Setiap hari pukul 19.30</div></div><button class="sw" role="switch" aria-checked="true" aria-label="Pengingat ulang malam" onclick="sw(this)"></button></div>
+ <div class="card row"><div><b>Kabar foto baru</b><div class="cap">Saat ustadzah mengunggah dokumentasi</div></div><button class="sw" role="switch" aria-checked="true" aria-label="Kabar foto baru" onclick="sw(this)"></button></div>
+ <button class="btn alt" style="margin-top:8px" onclick="askOut()">Keluar dari akun</button>`}
+function sw(b){b.setAttribute("aria-checked",b.getAttribute("aria-checked")!=="true");toast("Pengaturan disimpan")}
+function askOut(){$("#panel").innerHTML=`<h2>Keluar dari akun?</h2><p class="cap">Anda perlu masuk lagi untuk melihat kabar ${kid().n}.</p><button class="btn" onclick="logout()">Ya, keluar</button><button class="btn alt" style="margin-top:8px" onclick="closeS()">Batal</button>`;$("#sheet").classList.add("open")}
+function logout(){closeS();LOGIN=false;render();scrollTo(0,0)}
+function login(){LOGIN=true;TAB="today";render();toast("Selamat datang kembali, Bunda Astha 🌿")}
+const $=s=>document.querySelector(s),kid=()=>kids[K];
+const due=()=>kid().rev.filter(r=>r.due===0&&!doneToday[r.id]);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200)}
+function when(d){return d===0?"Hari ini":d===1?"Besok":d+" hari lagi"}
+function header(){const k=kid();
+ const h=new Date().getHours(),g=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
+ $("#hi").textContent=`${g}, ${k.ibu}! Ini cerita ${k.n} hari ini`;
+ $("#sub").textContent=`${k.cls}. Tema pekan ini: ${k.tema}.`}
+function nav(){const n=due().length;
+ const items=[["today","🏡","Hari ini"],["review","🌳","Ulangi"],["gallery","📸","Galeri"],["week","📅","Pekan ini"],["tips","💡","Tips"]];
+ $("#nav").innerHTML=items.map(([id,e,l])=>`<button role="tab" aria-selected="${id===TAB}" onclick="TAB='${id}';render();scrollTo(0,0)"><span>${e}</span>${l}${id==="review"&&n?`<i>${n}</i>`:""}</button>`).join("")}
+function today(){const k=kid(),n=due().length;
+ return `<div class="sec"><h2>Belajar hari ini</h2><span>${k.acts.length} kegiatan</span></div>
+ ${k.acts.map((a,i)=>`<button class="card act" onclick="openAct(${i})"><div class="ico">${a.i}</div><div><span class="tag">${a.tag}</span><h3>${a.t}</h3><small>${a.time} WIB · Ketuk untuk lihat cerita lengkap</small></div><span class="chev">›</span></button>`).join("")}
+ <div class="card next"><div style="font-size:34px">🌳</div><div style="flex:1"><h3 style="font-size:17px">${n?`${n} pengulangan menunggu`:"Semua pengulangan hari ini selesai!"}</h3><div class="cap">${n?"Cukup 2 menit per topik, bisa sambil makan malam.":"Hebat, besok ada yang baru menanti."}</div></div>${n?`<button class="btn alt" style="width:auto" onclick="TAB='review';render()">Mulai</button>`:""}</div>
+ <div class="sec"><h2>Kata baru ${k.n}</h2></div><div class="chips">${k.acts.flatMap(a=>a.words).map(w=>`<span class="chip">${w}</span>`).join("")}</div>
+ <p class="cap">Pakai kata-kata ini di percakapan rumah hari ini agar makin akrab.</p>`}
+function review(){const k=kid(),d=k.rev.filter(r=>r.due===0&&!doneToday[r.id]),dn=k.rev.filter(r=>doneToday[r.id]),up=k.rev.filter(r=>r.due>0);
+ const tot=d.length+dn.length,p=tot?Math.round(dn.length/tot*100):100;
+ const card=(r,mode)=>`<div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="ico">${r.i}</div><div style="flex:1"><h3 style="font-size:18px">${r.t}</h3><div class="cap">${mode==="due"?"Pengulangan ke-"+(r.step+1):mode==="done"?"Berikutnya: "+(r.step>=5?"sudah tertanam kuat":when(INT[r.step])):"Jadwal: "+when(r.due)}</div></div><div style="font-size:30px">${TREE[Math.min(r.step,4)]}</div></div>
+ <div class="dots">${INT.map((_,i)=>`<i class="${i<r.step?"on":""}"></i>`).join("")}</div>
+ ${mode==="due"?`<div class="q">🗣️ ${r.q}</div><div class="cap" style="margin-bottom:12px">${r.how}</div><button class="btn dk" onclick="finish('${r.id}')">Sudah kami ulang ✓</button>`:""}</div>`;
+ return `<div class="sec"><h2>Pohon ingatan ${k.n}</h2></div>
+ <div class="card" style="display:flex;gap:14px;align-items:center"><div class="ring" style="--p:${p}"><b>${dn.length}/${tot}</b></div><div><b>${d.length?"Yuk, tinggal "+d.length+" lagi":"Selesai untuk hari ini 🎉"}</b><div class="cap">Setiap pengulangan menumbuhkan pohon ingatan: 🌰 → 🌱 → 🌿 → 🪴 → 🌳. Jeda 1, 3, 7, 14, dan 30 hari.</div></div></div>
+ ${d.length?`<div class="sec"><h2>Waktunya diulang</h2></div>${d.map(r=>card(r,"due")).join("")}`:""}
+ ${dn.length?`<div class="sec"><h2>Sudah diulang hari ini</h2></div>${dn.map(r=>card(r,"done")).join("")}`:""}
+ ${up.length?`<div class="sec"><h2>Akan datang</h2></div>${up.map(r=>card(r,"up")).join("")}`:""}`}
+function finish(id){const r=kid().rev.find(x=>x.id===id);r.step++;doneToday[id]=1;
+ toast(r.step>=5?"Luar biasa! Materi ini sudah tertanam kuat 🌳":"Pohon ingatan tumbuh! Berikutnya "+when(INT[r.step])+" 🌱");render()}
+function week(){const k=kid();
+ return `<div class="sec"><h2>Pekan ini: ${k.tema}</h2></div>
+ <div class="card"><div class="pill">🔥 ${k.streak} hari beruntun menemani ${k.n}</div>
+ ${k.week.map((d,i)=>`<div class="day ${i===k.today?"now":""}"><b>${d[0]}</b><span style="font-size:26px">${d[1]}</span><div><b style="font-family:Nunito;width:auto">${d[2]}</b>${i===k.today?'<div class="cap">Hari ini</div>':i>k.today?'<div class="cap">Segera hadir</div>':'<div class="cap">Sudah dipelajari</div>'}</div></div>`).join("")}</div>
+ <div class="sec"><h2>Karakter yang tumbuh</h2></div><div class="chips">${k.karakter.map(c=>`<span class="chip">⭐ ${c}</span>`).join("")}</div>
+ <div class="card" style="margin-top:14px"><b>🌿 Belajar di Al-Ghiffari</b><div class="cap">Alam sebagai kelas, belajar sambil mengalami langsung, dan akhlak sebagai fondasi. Rumah adalah tempat terbaik untuk mengulang apa yang anak alami di sekolah.</div></div>`}
+function tipsV(){return `<div class="sec"><h2>Cara membantu ingatan anak</h2></div><p class="cap" style="margin-top:0">Singkat, berbasis riset, dan bisa dicoba malam ini.</p>
+ ${tips.map(t=>`<details><summary><span style="font-size:26px">${t[0]}</span>${t[1]}</summary><div class="in">${t[2]}<div class="src">Dasar ilmiah: ${t[3]}</div></div></details>`).join("")}`}
+function openAct(i){const a=kid().acts[i],k=kid(),has=k.rev.some(r=>r.t===a.t);
+ $("#panel").innerHTML=`<button class="x" onclick="closeS()" aria-label="Tutup">✕</button><div class="ico" style="margin-bottom:10px">${a.i}</div><span class="tag">${a.tag} · ${a.time}</span><h2>${a.t}</h2>
+ <p>${a.did}</p><div class="sec" style="margin-top:14px"><h3>Tanyakan di rumah</h3></div>${a.ask.map(q=>`<div class="q">🗣️ ${q}</div>`).join("")}
+ <div class="card" style="background:var(--sunbg);border:0;margin-top:12px"><b>💡 Agar masuk ingatan jangka panjang</b><div>${a.how}</div></div>
+ <button class="btn dk" onclick="addRev(${i})">${has?"Sudah ada di jadwal ulang ✓":"Jadwalkan pengulangan 🌰"}</button>`;
+ $("#sheet").classList.add("open")}
+function addRev(i){const a=kid().acts[i];if(!kid().rev.some(r=>r.t===a.t)){kid().rev.push({id:"n"+Date.now(),i:a.i,t:a.t,step:0,due:1,q:a.ask[0],how:a.how});toast("Dijadwalkan! Pengulangan pertama besok 🌱")}else toast("Topik ini sudah ada di jadwal");closeS();nav()}
+function openDrawer(){const k=kid();$("#side").innerHTML=`<div class="sh"><div class="av big">A</div><h3>Bunda Astha</h3><small>Orangtua ${k.n} · ${k.cls}</small></div>
+ <div style="padding:8px 0;flex:1"><button class="lk" onclick="go('profile')"><span>👤</span>Profil saya</button><button class="lk" onclick="go('gallery')"><span>📸</span>Galeri ${k.n}</button><button class="lk" onclick="menuMsg()"><span>💬</span>Hubungi ustadzah</button><button class="lk" onclick="about()"><span>🌳</span>Tentang Al-Ghiffari</button></div>
+ <div style="padding:0 18px"><button class="btn alt" onclick="closeDrawer();askOut()">Keluar dari akun</button></div>`;$("#dr").classList.add("open")}
+function closeDrawer(){$("#dr").classList.remove("open")}
+function go(t){closeDrawer();TAB=t;render();scrollTo(0,0)}
+function menuMsg(){closeDrawer();toast("Fitur pesan ke ustadzah segera hadir")}
+function about(){closeDrawer();$("#panel").innerHTML=`<button class="x" onclick="closeS()" aria-label="Tutup">✕</button><div class="ico" style="margin-bottom:10px">🌳</div><h2>Sekolah Alam Al-Ghiffari Cirebon</h2><p>Berdiri sejak 2011 untuk jenjang Playgroup dan TK. Alam menjadi sumber dan ruang belajar, anak belajar lewat pengalaman langsung, dan akhlak menjadi fondasinya.</p><div class="chips"><span class="chip">Outdoor Learning</span><span class="chip">Spider Web tematik</span><span class="chip">Kearifan lokal Cirebon</span></div>`;$("#sheet").classList.add("open")}
+function closeS(){$("#sheet").classList.remove("open")}
+$("#sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeS()});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeS();closeDrawer()}});
+function render(){const L=LOGIN;$("#app").style.display=L?"":"none";document.querySelector("nav").style.display=L?"":"none";$("#login").style.display=L?"none":"flex";if(!L)return;header();nav();$("#main").innerHTML={today,review,gallery:galleryV,week,tips:tipsV,profile:profileV}[TAB]()}
+render();
+</script>
+</body>
+</html>
